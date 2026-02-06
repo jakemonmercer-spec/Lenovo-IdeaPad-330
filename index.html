@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenovo IdeaPad 330 — Студенческий Выбор</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb; /* Академический синий */
+            --primary-dark: #1e40af;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --success: #16a34a;
+            --warning: #ca8a04;
+            --danger: #dc2626;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+        header h1 { margin: 0; font-size: 2.5rem; font-weight: 700; }
+        header .subtitle { margin-top: 10px; font-size: 1.2rem; opacity: 0.9; }
+        header .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: -40px auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Галерея */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: 250px 250px;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            background: #fff;
+        }
+        .gallery-grid .main-photo { grid-row: span 2; }
+
+        /* Карточки информации */
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Секция Характеристик */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .spec-item {
+            text-align: center;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .spec-item .icon { font-size: 2rem; margin-bottom: 5px; }
+        .spec-item .label { font-size: 0.9rem; color: var(--text-light); }
+        .spec-item .value { font-weight: 700; color: var(--primary-dark); }
+
+        /* Прогноз поддержки (Timeline) */
+        .timeline-box {
+            border-left: 4px solid var(--primary);
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .timeline-item h4 { margin: 0; color: var(--primary-dark); }
+        .timeline-item p { margin: 5px 0 0; font-size: 0.95rem; }
+        .year-badge {
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+
+        /* Для кого подходит */
+        .fit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .fit-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .fit-card.good { border-top: 5px solid var(--success); }
+        .fit-card.medium { border-top: 5px solid var(--warning); }
+        .fit-card.bad { border-top: 5px solid var(--danger); }
+        
+        .fit-card h3 { margin-top: 0; display: flex; align-items: center; gap: 10px; }
+
+        /* Честные плюсы и минусы */
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .list-group h3 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .list-group ul { padding-left: 20px; }
+        .list-group li { margin-bottom: 10px; }
+        
+        .pros li::marker { content: "✅ "; }
+        .cons li::marker { content: "⚠️ "; }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Адаптив */
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .main-photo { grid-row: auto; height: 250px; }
+            .pros-cons { grid-template-columns: 1fr; gap: 20px; }
+            header h1 { font-size: 1.8rem; }
+            .container { margin-top: -20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Lenovo IdeaPad 330</h1>
+    <div class="subtitle">Студенческая рабочая станция</div>
+    <div class="badge">SSD 256GB • Ryzen 5 • 8GB RAM</div>
+</header>
+
+<div class="container">
+
+    <!-- ФОТО -->
+    <div class="gallery-grid">
+        <img src="1.jpg" alt="Ноутбук открытый" class="main-photo">
+        <img src="2.jpg" alt="Ноутбук сбоку">
+        <img src="3.jpg" alt="Детали корпуса">
+    </div>
+
+    <!-- ОСНОВНЫЕ ХАРАКТЕРИСТИКИ -->
+    <div class="card">
+        <div class="specs-grid">
+            <div class="spec-item">
+                <div class="icon">🧠</div>
+                <div class="label">Процессор</div>
+                <div class="value">Ryzen 5 2500U</div>
+            </div>
+            <div class="spec-item">
+                <div class="icon">🚀</div>
+                <div class="label">Память</div>
+                <div class="value">8 GB DDR4</div>
+            </div>
+            <div class="spec-item">
+                <div class="icon">💾</div>
+                <div class="label">Накопитель</div>
+                <div class="value">256 GB SSD</div>
+            </div>
+            <div class="spec-item">
+                <div class="icon">🔋</div>
+                <div class="label">Батарея</div>
+                <div class="value">Рабочая</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРОГНОЗ ПОДДЕРЖКИ (ВАЖНО ДЛЯ СТУДЕНТА) -->
+    <h2 class="section-title">📅 Актуальность и Поддержка</h2>
+    <div class="card">
+        <div class="timeline-box">
+            <div class="timeline-item">
+                <h4>Операционная система <span class="year-badge"></span></h4>
+                <p><strong>Windows 10</strong></p>
+            </div>
+            <div class="timeline-item">
+                <h4>Офисные программы <span class="year-badge">до 2031+ г.</span></h4>
+                <p>Word, Excel, PowerPoint версий 2021/2024 будут работать безупречно. Мощности процессора хватает с запасом для любых курсовых и дипломов.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Браузеры и Web <span class="year-badge">Бессрочно</span></h4>
+                <p>Chrome, Yandex, учебные порталы и системы тестирования (Moodle, Zoom) открываются быстро благодаря SSD.</p>
+            </div>
+        </div>
+        <p style="font-size: 0.9rem; color: #666; background: #f1f5f9; padding: 10px; border-radius: 6px;">
+            ℹ️ <strong>Совет:</strong> Для продления жизни ноутбука рекомендуется раз в год чистить систему охлаждения.
+        </p>
+    </div>
+
+    <!-- ДЛЯ КОГО ПОДХОДИТ -->
+    <h2 class="section-title">🎓 Специализации</h2>
+    <div class="card">
+        <div class="fit-grid">
+            <!-- Гуманитарии -->
+            <div class="fit-card good">
+                <h3>✅ Идеально</h3>
+                <p><strong>Экономисты, Юристы, Гуманитарии</strong></p>
+                <p style="font-size: 0.9rem; color: #555;">Работа с текстом, тяжелыми таблицами Excel, презентациями, PDF-документами и базами данных. Видеосвязь Zoom/Teams работает отлично.</p>
+            </div>
+ <div class="fit-card good">
+                <h3>✅ Нормально</h3>
+                <p><strong>Игры вплодь до 2015 года(средние и низкие настройки играбельно(игры которые не особо требовательны к видеокарте))</strong></p>
+                <p style="font-size: 0.9rem; color: #555;">К примеру пробовал играть Prototype 1-2 части, Call of Duty части (те которые до 40гб по весу, Mortal Kombat Komplete Edition норм идёт , Blur.
+Особенно эти две игры играл подключив кабель HDMI к любому экрану,а через Джойстик, выходило как в PS).</p>
+            </div>
+            
+            <!-- IT -->
+            <div class="fit-card medium">
+                <h3>⚠️ Можно</h3>
+                <p><strong>IT: Web-разработка, Python</strong></p>
+                <p style="font-size: 0.9rem; color: #555;">Подойдет для изучения HTML/CSS, JS, PHP, Python. VS Code открывается быстро. <br><em>Не подходит для разработки тяжелых мобильных приложений (Android Studio).</em></p>
+            </div>
+
+            <!-- Графика -->
+            <div class="fit-card bad">
+                <h3>⛔ Не подходит</h3>
+                <p><strong>Дизайнеры, Инженеры (3D)</strong></p>
+                <p style="font-size: 0.9rem; color: #555;">Экран имеет низкое разрешение для работы с цветом. Рендеринг 3D (AutoCAD, 3ds Max) будет слишком медленным.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПЛЮСЫ И МИНУСЫ -->
+    <h2 class="section-title">⚖️ Честный обзор</h2>
+    <div class="card">
+        <div class="pros-cons">
+            <div class="list-group pros">
+                <h3>Плюсы</h3>
+                <ul>
+                    <li><strong>Быстрый SSD:</strong> Windows грузится за 10-15 секунд.</li>
+                    <li><strong>Мощный процессор:</strong> Ryzen 5 (8 потоков) намного лучше дешевых Celeron/Pentium в новых бюджетных ноутбуках.</li>
+                    <li><strong>Удобная клавиатура:</strong> Lenovo славится удобством для печати лекций.</li>
+                    <li><strong>В придачу:</strong> Имеется зарядка, мышь и сумка</li>
+                </ul>
+            </div>
+            <div class="list-group cons">
+                <h3>Особенности</h3>
+                <ul>
+                    <li><strong>Экран HD:</strong> Разрешение 1366x768 (стандартное для бюджетников), зернистость видна, если приглядываться.</li>
+                    <li><strong>Автономность:</strong> Батарея держит от 1.5-2.5 часа в режиме использования (рекомендуется иметь при себе зарядку).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Lenovo IdeaPad 330-15ARR (Model 81D2) <br>
+    Технический паспорт устройства © 2026</p>
+</footer>
+
+</body>
+</html>
